@@ -1,7 +1,24 @@
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
+
 export default function Home() {
   return (
-    <main>
-      <div>Hello world!</div>
-    </main>
+    <Suspense fallback={<main>Sprawdzanie sesji...</main>}>
+      <AuthenticatedHome />
+    </Suspense>
   );
+}
+
+async function AuthenticatedHome() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    redirect("/signIn");
+  }
+
+  return redirect("/dashboard");
 }

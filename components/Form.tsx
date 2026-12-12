@@ -39,11 +39,11 @@ const Form = ({ mode, onAction }: FormProps) => {
 
   return (
     <div className="w-full max-w-110 animate-in fade-in slide-in-from-bottom-3 duration-500">
-      <div className="mb-8">
+      <div className="mb-7 sm:mb-8">
         <p className="mb-3 text-sm font-semibold tracking-wide text-indigo-600">
           {isSignUp ? "ZAŁÓŻ KONTO" : "WITAJ PONOWNIE"}
         </p>
-        <h1 className="text-3xl font-semibold tracking-[-0.035em] text-slate-950 sm:text-4xl">
+        <h1 className="text-[1.75rem] font-semibold leading-tight tracking-[-0.035em] text-slate-950 sm:text-4xl">
           {isSignUp ? "Zacznij działać z Taskly" : "Zaloguj się do Taskly"}
         </h1>
         <p className="mt-3 text-[15px] leading-6 text-slate-500">
@@ -53,7 +53,7 @@ const Form = ({ mode, onAction }: FormProps) => {
         </p>
       </div>
 
-      <form action={formAction} className="space-y-5">
+      <form action={formAction} className="space-y-4 sm:space-y-5">
         {isSignUp && (
           <label className="block">
             <span className="mb-2 block text-sm font-medium text-slate-700">

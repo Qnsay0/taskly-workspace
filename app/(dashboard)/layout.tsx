@@ -44,8 +44,8 @@ async function AuthenticatedDashboardLayout({
     <SidebarProvider>
       <Sidebar role={user?.role ?? "USER"} />
 
-      <SidebarInset>
-        <header className="flex h-14 shrink-0 items-center px-4 ">
+      <SidebarInset className="min-w-0 overflow-x-hidden">
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center border-b border-slate-200/70 bg-white/90 px-3 backdrop-blur sm:px-4 md:static md:border-0 md:bg-transparent">
           <SidebarTrigger />
           <div className="flex justify-center items-center ml-auto size-8 rounded-full bg-red-400">
             <span className="text-white text-sm">
@@ -55,7 +55,9 @@ async function AuthenticatedDashboardLayout({
           </div>
         </header>
 
-        <div className="flex flex-1 flex-col p-4 sm:p-6">{children}</div>
+        <div className="flex min-w-0 flex-1 flex-col px-3 pb-3 pt-2 sm:p-5 md:p-6">
+          {children}
+        </div>
       </SidebarInset>
     </SidebarProvider>
   );

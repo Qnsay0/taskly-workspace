@@ -87,29 +87,12 @@ const Page = async () => {
 
       <section className="space-y-6" aria-label="Listy zadań">
         <Table
-          tasks={upcomingTasks}
+          tasks={tasks}
           title="Do zrobienia"
           description="Zadania z dzisiejszym lub przyszłym terminem."
           emptyTitle="Wszystko zrobione"
           emptyDescription="Nie masz obecnie żadnych zadań do wykonania."
           variant="active"
-        />
-        <Table
-          tasks={overdueTasks}
-          title="Po terminie"
-          description="Zaległe zadania wymagające Twojej uwagi."
-          emptyTitle="Wszystko na czas"
-          emptyDescription="Nie masz żadnych zaległych zadań. Tak trzymaj!"
-          variant="overdue"
-        />
-        <Table
-          tasks={completedTasks}
-          title="Ukończone"
-          description="Ostatnio wykonane zadania."
-          emptyTitle="Brak ukończonych zadań"
-          emptyDescription="Ukończone zadania pojawią się w tym miejscu."
-          variant="completed"
-          limit={10}
         />
       </section>
     </main>

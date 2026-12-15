@@ -1,5 +1,8 @@
+"use client";
+import { useState } from "react";
 import type { getTasks } from "@/app/actions/task";
 import DataTabel from "@/components/DataTabel";
+import { TaskStatus } from "@/lib/generated/prisma/enums";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -7,6 +10,13 @@ import {
   ListTodo,
 } from "lucide-react";
 
+import {
+  Select,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+} from "../ui/select";
 type Tasks = Awaited<ReturnType<typeof getTasks>>;
 type TableVariant = "active" | "completed" | "overdue";
 
@@ -46,6 +56,43 @@ const variants = {
     emptyIcon: "bg-emerald-50 text-emerald-500",
   },
 };
+const statusOptions = [
+  { label: "Wszystkie", value: "ALL" },
+  { label: "Do zrobienia", value: TaskStatus.TODO },
+  { label: "Ukończone", value: TaskStatus.COMPLETED },
+  { label: "Po terminie", value: TaskStatus.OVERDUE },
+];
+
+const formatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/Warsaw",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+const today = formatter.format(new Date());
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("pl-PL", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    timeZone: "Europe/Warsaw",
+  });
+
+const getDisplayStatus = (task: Tasks[number]) => {
+  if (task.taskStatus === TaskStatus.COMPLETED) {
+    return TaskStatus.COMPLETED;
+  }
+
+  if (
+    task.taskStatus === TaskStatus.OVERDUE ||
+    formatter.format(task.deadline) < today
+  ) {
+    return TaskStatus.OVERDUE;
+  }
+
+  return TaskStatus.TODO;
+};
 
 const Table = ({
   tasks,
@@ -59,7 +106,15 @@ const Table = ({
   const styles = variants[variant];
   const Icon = styles.icon;
   const visibleTasks = limit ? tasks.slice(0, limit) : tasks;
+  const [statusFilter, setStatusFilter] = useState<TaskStatus | "ALL">("ALL");
 
+  const filtredTasks = tasks.filter((task) => {
+    if (statusFilter === "ALL") {
+      return true;
+    }
+
+    return getDisplayStatus(task) === statusFilter;
+  });
   return (
     <section
       className={`flex min-h-72 min-w-0 flex-col overflow-hidden rounded-2xl border bg-white shadow-sm ${styles.border}`}
@@ -80,16 +135,31 @@ const Table = ({
             </p>
           </div>
         </div>
-        <span
-          className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${styles.badge}`}
+
+        <Select
+          items={statusOptions}
+          value={statusFilter}
+          onValueChange={(value) =>
+            setStatusFilter(value as TaskStatus | "ALL")
+          }
         >
-          {tasks.length.toString().padStart(2, "0")}
-        </span>
+          <SelectTrigger className="h-9 w-40 bg-white text-sm font-normal normal-case">
+            <SelectValue />
+          </SelectTrigger>
+
+          <SelectContent>
+            {statusOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
-      {tasks.length > 0 ? (
+      {filtredTasks.length > 0 ? (
         <div className="w-full min-w-0">
-          <DataTabel tasks={visibleTasks} />
+          <DataTabel tasks={filtredTasks} />
         </div>
       ) : (
         <div className="grid flex-1 place-items-center px-6 py-12 text-center">

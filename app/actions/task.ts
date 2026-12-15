@@ -4,7 +4,11 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { Category, Priority } from "@/lib/generated/prisma/enums";
+import {
+  Category,
+  Priority,
+  TaskStatus,
+} from "@/lib/generated/prisma/enums";
 export async function getTasks(completed?: boolean) {
   const session = await auth.api.getSession({
     headers: await headers(),
@@ -17,7 +21,11 @@ export async function getTasks(completed?: boolean) {
   return prisma.task.findMany({
     where: {
       createdById: session.user.id,
-      ...(completed !== undefined && { completed }),
+      ...(completed !== undefined && {
+        taskStatus: completed
+          ? TaskStatus.COMPLETED
+          : { not: TaskStatus.COMPLETED },
+      }),
     },
     include: {
       labels: true,
@@ -116,13 +124,16 @@ export async function taskCompleted(formData: FormData) {
   }
 
   const taskId = formData.get("taskId");
-  const completed = formData.get("completed");
+  const taskStatus = formData.get("taskStatus");
 
   if (typeof taskId !== "string") {
     throw new Error("Nieprawidłowe ID");
   }
 
-  if (completed !== "true" && completed !== "false") {
+  if (
+    taskStatus !== TaskStatus.TODO &&
+    taskStatus !== TaskStatus.COMPLETED
+  ) {
     throw new Error("Nieprawidłowy status zadania");
   }
 
@@ -132,11 +143,12 @@ export async function taskCompleted(formData: FormData) {
       createdById: session.user.id,
     },
     data: {
-      completed: completed === "true",
+      taskStatus,
     },
   });
 
   revalidatePath("/dashboard");
+  revalidatePath("/dashboard/tasks");
 }
 
 export async function getLabels() {

@@ -82,13 +82,13 @@ export function AddTaskForm() {
 
   return (
     <Drawer open={isOpen} onOpenChange={setIsOpen} swipeDirection="right">
-      <DrawerTrigger className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm shadow-indigo-200 transition-colors hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-indigo-500/30">
+      <DrawerTrigger className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm shadow-indigo-200 transition-colors hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-indigo-500/30 sm:h-10 sm:w-auto">
         <Plus className="size-4" />
         Dodaj zadanie
       </DrawerTrigger>
 
-      <DrawerContent className="[--drawer-content-width:min(100%,30rem)] sm:[--drawer-content-width:30rem]">
-        <DrawerHeader className="relative gap-3 border-b border-slate-200 bg-gradient-to-br from-indigo-50 via-white to-violet-50 p-6 pr-16 text-left">
+      <DrawerContent className="max-w-full [--drawer-content-width:100vw] sm:[--drawer-content-width:30rem]">
+        <DrawerHeader className="relative gap-3 border-b border-slate-200 bg-gradient-to-br from-indigo-50 via-white to-violet-50 p-5 pr-14 text-left sm:p-6 sm:pr-16">
           <div className="grid size-11 place-items-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-200">
             <ListTodo className="size-5" />
           </div>
@@ -102,7 +102,7 @@ export function AddTaskForm() {
           </div>
           <DrawerClose
             aria-label="Zamknij panel"
-            className="absolute right-5 top-5 grid size-9 place-items-center rounded-xl border border-slate-200 bg-white/80 text-slate-500 shadow-sm transition hover:bg-white hover:text-slate-900 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-indigo-500/30"
+            className="absolute right-4 top-4 grid size-10 place-items-center rounded-xl border border-slate-200 bg-white/80 text-slate-500 shadow-sm transition hover:bg-white hover:text-slate-900 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-indigo-500/30 sm:right-5 sm:top-5 sm:size-9"
           >
             <X className="size-4" />
           </DrawerClose>
@@ -112,7 +112,7 @@ export function AddTaskForm() {
           <form
             ref={formRef}
             action={handleSubmit}
-            className="flex min-h-full flex-col p-5 sm:p-6"
+            className="flex min-h-full flex-col p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6"
           >
             <div className="space-y-5">
               <div className="space-y-2">
@@ -229,14 +229,14 @@ export function AddTaskForm() {
                     <CalendarDays className="size-4 text-slate-400" />
                   </PopoverTrigger>
 
-                  <PopoverContent align="start" className="w-auto">
+                  <PopoverContent align="start" className="max-w-[calc(100vw-2rem)] overflow-x-auto p-2 sm:w-auto">
                     <DatePicker date={date} onDateChange={setDate} />
                   </PopoverContent>
                 </Popover>
               </div>
             </div>
 
-            <div className="mt-auto grid gap-3 border-t border-slate-200 pt-5 sm:grid-cols-[1fr_1.5fr]">
+            <div className="mt-6 grid gap-3 border-t border-slate-200 pt-5 sm:mt-auto sm:grid-cols-[1fr_1.5fr]">
               <DrawerClose
                 type="button"
                 className="h-11 rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-indigo-500/30"

@@ -69,21 +69,21 @@ const categoryOptions = [
 ];
 
 export function AddTaskForm() {
-  const [date, setDate] = useState<Date>();
+  const [date, setDate] = useState<Date>(new Date());
   const [isOpen, setIsOpen] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
   const handleSubmit = async (formData: FormData) => {
     await addTask(formData);
     formRef.current?.reset();
-    setDate(undefined);
+    setDate(new Date());
     setIsOpen(false);
   };
 
   return (
     <Drawer open={isOpen} onOpenChange={setIsOpen} swipeDirection="right">
-      <DrawerTrigger className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 text-sm font-semibold text-white shadow-sm shadow-indigo-200 transition-colors hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-indigo-500/30 sm:h-10 sm:w-auto">
-        <Plus className="size-4" />
+      <DrawerTrigger className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3.5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-indigo-500/25 active:bg-indigo-800 sm:px-4 h-8">
+        <Plus className="size-4" aria-hidden="true" />
         Dodaj zadanie
       </DrawerTrigger>
 
@@ -200,7 +200,7 @@ export function AddTaskForm() {
               <input
                 type="hidden"
                 name="deadline"
-                value={date?.toISOString() ?? ""}
+                value={date.toISOString().split("T")[0]}
               />
 
               <div className="space-y-2">
@@ -229,8 +229,16 @@ export function AddTaskForm() {
                     <CalendarDays className="size-4 text-slate-400" />
                   </PopoverTrigger>
 
-                  <PopoverContent align="start" className="max-w-[calc(100vw-2rem)] overflow-x-auto p-2 sm:w-auto">
-                    <DatePicker date={date} onDateChange={setDate} />
+                  <PopoverContent
+                    align="start"
+                    className="max-w-[calc(100vw-2rem)] overflow-x-auto p-2 sm:w-auto"
+                  >
+                    <DatePicker
+                      date={date}
+                      onDateChange={(nextDate) => {
+                        if (nextDate) setDate(nextDate);
+                      }}
+                    />
                   </PopoverContent>
                 </Popover>
               </div>

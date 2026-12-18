@@ -1,3 +1,5 @@
+![Login](./docs/screenshots/signin.png)
+
 # Taskly
 
 A task management application designed for a group of
@@ -39,5 +41,3 @@ and database integration.
 ## Screenshots
 
 ![Dashboard](./docs/screenshots/dashboard.png)
-
-![Login](./docs/screenshots/signin.png)

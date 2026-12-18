@@ -1,14 +1,11 @@
 import { getTasks } from "@/app/actions/task";
-import { AddTaskForm } from "@/components/AddTaskForm";
 import DataTabel from "@/components/DataTabel";
 import { auth } from "@/lib/auth";
 import {
   AlertTriangle,
-  ArrowUpRight,
+  ArrowRight,
   CalendarCheck2,
-  CheckCircle2,
   CircleDot,
-  Clock3,
   ListTodo,
   Sparkles,
 } from "lucide-react";
@@ -115,17 +112,6 @@ const DashboardContent = async () => {
               co najważniejsze — resztę uporządkujemy za Ciebie.
             </p>
           </div>
-
-          <div className="grid w-full gap-3 min-[430px]:grid-cols-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
-            <Link
-              href="/dashboard/tasks"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 text-sm font-semibold text-slate-200 backdrop-blur transition hover:bg-white/10 hover:text-white sm:h-10"
-            >
-              Wszystkie zadania
-              <ArrowUpRight className="size-4" />
-            </Link>
-            <AddTaskForm />
-          </div>
         </div>
       </section>
 
@@ -174,9 +160,21 @@ const DashboardContent = async () => {
                 </p>
               </div>
             </div>
-            <span className="shrink-0 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
-              {todayTasks.length}
-            </span>
+            <div className="flex shrink-0 items-center gap-4">
+              <span className="hidden rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 min-[440px]:inline-flex">
+                {todayTasks.length}
+              </span>
+              <Link
+                href="/dashboard/tasks"
+                className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-indigo-500/20 h-8"
+              >
+                <span className="hidden sm:inline">
+                  Zobacz wszystkie zadania
+                </span>
+                <span className="sm:hidden">Wszystkie</span>
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
           {todayTasks.length > 0 ? (

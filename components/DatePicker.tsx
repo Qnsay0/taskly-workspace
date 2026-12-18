@@ -12,7 +12,11 @@ export function DatePicker({ date, onDateChange }: DatePickerProps) {
     <Calendar
       mode="single"
       selected={date}
-      onSelect={onDateChange}
+      onSelect={(selectedDate) => {
+        if (selectedDate) {
+          onDateChange(selectedDate);
+        }
+      }}
       className="w-full"
     />
   );

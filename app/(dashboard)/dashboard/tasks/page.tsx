@@ -1,5 +1,4 @@
 import { getTasks } from "@/app/actions/task";
-import { AddTaskForm } from "@/components/AddTaskForm";
 import Table from "@/components/tasks/Table";
 import { AlertTriangle, CheckCircle2, CircleDot, Sparkles } from "lucide-react";
 
@@ -67,7 +66,7 @@ const Page = async () => {
         <div className="absolute -right-20 -top-32 -z-10 size-80 rounded-full bg-indigo-500/25 blur-3xl" />
         <div className="absolute -bottom-40 left-1/3 -z-10 size-80 rounded-full bg-cyan-400/15 blur-3xl" />
         <div className="absolute -bottom-40 left-1/3 -z-10 size-80 rounded-full bg-cyan-400/15 blur-3xl" />
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between sm:gap-7">
+        <div className="flex flex-col gap-6">
           <div className="max-w-2xl">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300 backdrop-blur">
               <Sparkles className="size-3.5 text-cyan-300" />
@@ -81,7 +80,6 @@ const Page = async () => {
               śledzenia postępu.
             </p>
           </div>
-          <AddTaskForm />
         </div>
       </header>
 

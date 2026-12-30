@@ -1,2 +1,1 @@
-npx prisma generate
 npm run check

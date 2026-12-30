@@ -97,10 +97,17 @@ model Verification {
   @@map("verification")
 }
 
+enum TaskStatus {
+  TODO
+  COMPLETED
+  OVERDUE
+}
+
+
 model Task {
   id          String    @id @default(uuid())
   title       String
-  completed   Boolean   @default(false)
+  taskStatus   TaskStatus   @default(TODO)
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
   deadline    DateTime

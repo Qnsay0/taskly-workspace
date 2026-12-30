@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import { AddTaskForm } from "@/components/AddTaskForm";
 import {
   SidebarInset,
   SidebarProvider,
@@ -44,18 +45,17 @@ async function AuthenticatedDashboardLayout({
     <SidebarProvider>
       <Sidebar role={user?.role ?? "USER"} />
 
-      <SidebarInset>
-        <header className="flex h-14 shrink-0 items-center px-4 ">
+      <SidebarInset className="min-w-0 overflow-x-hidden">
+        <header className="z-30 flex h-14 shrink-0 items-center gap-3 border-b border-slate-200/70 bg-white/90 px-3 backdrop-blur sm:h-16 sm:px-5 md:static md:border-0 md:bg-transparent md:px-6">
           <SidebarTrigger />
-          <div className="flex justify-center items-center ml-auto size-8 rounded-full bg-red-400">
-            <span className="text-white text-sm">
-              {session.user.name.charAt(0).toUpperCase()}
-              {session.user.name.charAt(1).toUpperCase()}
-            </span>
+          <div className="ml-auto">
+            <AddTaskForm />
           </div>
         </header>
 
-        <div className="flex flex-1 flex-col p-4 sm:p-6">{children}</div>
+        <div className="flex min-w-0 flex-1 flex-col px-3 pb-3 pt-2 sm:p-5 md:p-6">
+          {children}
+        </div>
       </SidebarInset>
     </SidebarProvider>
   );

@@ -12,8 +12,8 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <main className="min-h-dvh bg-slate-50 p-3 sm:p-5">
-      <div className="mx-auto grid min-h-[calc(100dvh-24px)] max-w-[1440px] overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-[0_24px_80px_-32px_rgba(15,23,42,0.22)] sm:min-h-[calc(100dvh-40px)] lg:grid-cols-[1.05fr_0.95fr]">
+    <main className="min-h-dvh bg-white sm:bg-slate-50 sm:p-5">
+      <div className="mx-auto grid min-h-dvh max-w-[1440px] overflow-hidden bg-white sm:min-h-[calc(100dvh-40px)] sm:rounded-[28px] sm:border sm:border-slate-200/80 sm:shadow-[0_24px_80px_-32px_rgba(15,23,42,0.22)] lg:grid-cols-[1.05fr_0.95fr]">
         <section className="relative hidden overflow-hidden bg-slate-950 p-12 text-white lg:flex lg:flex-col lg:justify-between xl:p-16">
           <div className="absolute -left-24 top-1/3 size-80 rounded-full bg-indigo-600/25 blur-3xl" />
           <div className="absolute -right-32 -top-20 size-96 rounded-full bg-violet-500/20 blur-3xl" />
@@ -50,8 +50,8 @@ export default function AuthLayout({
           <p className="relative text-xs text-slate-500">© 2026 Taskly</p>
         </section>
 
-        <section className="flex min-h-[calc(100dvh-24px)] flex-col px-6 py-7 sm:min-h-[calc(100dvh-40px)] sm:px-12 sm:py-10 lg:px-16 xl:px-24">
-          <div className="mb-12 flex items-center gap-2.5 text-lg font-semibold text-slate-950 lg:hidden">
+        <section className="flex min-h-dvh flex-col px-5 py-5 sm:min-h-[calc(100dvh-40px)] sm:px-12 sm:py-10 lg:px-16 xl:px-24">
+          <div className="mb-8 flex items-center gap-2.5 text-lg font-semibold text-slate-950 sm:mb-12 lg:hidden">
             <span className="grid size-9 place-items-center rounded-xl bg-indigo-600 text-white">
               <Layers3 className="size-[18px]" />
             </span>
